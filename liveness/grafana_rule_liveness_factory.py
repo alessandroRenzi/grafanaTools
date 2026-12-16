@@ -3,7 +3,8 @@
 # ============================================================================================
 
 def build_liveness_payload(client, folder_uid, datasource_uid):
-    target_url = f"https://{client}.datalitecloud.it/{client}/jsp/debug.jsp"
+    subdomain = client.split("_")[0]
+    target_url = f"https://{subdomain}.datalitecloud.it/{client}/jsp/debug.jsp"
     return {
         "title": f"{client} http response",
         "ruleGroup": "liveness",
@@ -80,7 +81,8 @@ def build_liveness_payload(client, folder_uid, datasource_uid):
     }
 
 def build_liveness_error_code_payload(client, folder_uid, datasource_uid):
-    target_url = f"https://{client}.datalitecloud.it/{client}/jsp/debug.jsp"
+    subdomain = client.split("_")[0]
+    target_url = f"https://{subdomain}.datalitecloud.it/{client}/jsp/debug.jsp"
     return {
         "title": f"{client} https response code",
         "folderUID": folder_uid,
