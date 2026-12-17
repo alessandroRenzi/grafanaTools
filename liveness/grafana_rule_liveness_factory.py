@@ -2,9 +2,17 @@
 # COSTRUTTORE REGOLE LIVENESS & HTTP RESPONSE CODE (JMX)
 # ============================================================================================
 
-def build_liveness_payload(client, folder_uid, datasource_uid):
+def build_target_url(client:str) -> str:
     subdomain = client.split("_")[0]
-    target_url = f"https://{subdomain}.datalitecloud.it/{client}/jsp/debug.jsp"
+    if "logistica" in client.lower():
+        verify_path = "help/test.htm"
+    else:
+        verify_path = "jsp/debug.jsp"
+    return f"https://{subdomain}.datalitecloud.it/{client}/{verify_path}"
+
+
+def build_liveness_payload(client, folder_uid, datasource_uid):
+    target_url = build_target_url(client)
     return {
         "title": f"{client} http response",
         "ruleGroup": "liveness",
@@ -81,8 +89,7 @@ def build_liveness_payload(client, folder_uid, datasource_uid):
     }
 
 def build_liveness_error_code_payload(client, folder_uid, datasource_uid):
-    subdomain = client.split("_")[0]
-    target_url = f"https://{subdomain}.datalitecloud.it/{client}/jsp/debug.jsp"
+    target_url = build_target_url(client)
     return {
         "title": f"{client} https response code",
         "folderUID": folder_uid,
